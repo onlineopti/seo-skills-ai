@@ -15,7 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **CLI & Provider Documentation:** Wired `mcp` and `export-tools` in `packages/cli/index.mjs`, added `docs/CLAUDE.md` and `docs/OPENAI.md`, expanded `docs/GROK.md` and `docs/MCP-INTEGRATION.md`, added `.github/PULL_REQUEST_TEMPLATE.md`, and added `tests/test_provider_tools.py` and `tests/test_mcp_http.py`.
 
 ### Fixed
-- **CI Matrix Reliability (`.github/workflows/ci.yml`):** Kept full Python 3.10–3.13 coverage on Ubuntu plus Windows and macOS 3.12 jobs with `fail-fast: false`, preventing GitHub Actions macOS arm64 runner capacity timeouts when 4 macOS jobs queued simultaneously, and added provider export + Node CLI smoke checks.
+- **CI Matrix Reliability (`.github/workflows/ci.yml`, `.github/workflows/ci-macos.yml`):** Kept full Python 3.10–3.13 coverage on Ubuntu plus Windows 3.12–3.13 and live smoke + Node CLI + provider export checks on every push/PR, moving `macos-latest` into a dedicated weekly/manual workflow so GitHub's hosted macOS arm64 queue timeouts do not break the main CI badge.
 - **Manifest & Metadata Hygiene:** Synced `.claude-plugin/marketplace.json` (`owner: onlineopti`, `1.4.0`), `SECURITY.md`, `AGENTS.md`, `config/credentials.example.json`, and `docs/GROK.md` (`https://api.x.ai/v1`).
 
 ---
