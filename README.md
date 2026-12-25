@@ -19,34 +19,25 @@ Built upon the **Holistic Semantic SEO Framework**, **Google Information Gain Pa
 
 ---
 
-## 📈 Real-World Performance & Empirical Results
+## Multi-Provider Tool Export & Streamable HTTP MCP (Claude, OpenAI / Codex, Grok)
 
-SEO Skills is proven across both **brand-new domains** launched from scratch and **established websites recovering from algorithmic decay**:
+`scripts/mcp_server.py` implements **MCP `2025-11-25`** with explicit tool annotations (`readOnlyHint`, `destructiveHint: false`, `openWorldHint`) over both **stdio** and zero-dependency **Streamable HTTP (`--http`)**. `scripts/provider_tools.py` exports the same five deterministic tools (`seo_audit`, `seo_schema`, `seo_drift`, `seo_gsc`, `seo_ga4`) into native schemas for **Anthropic Claude**, **OpenAI / ChatGPT / Codex**, and **xAI Grok**, dispatching calls back through `scripts/mcp_server.py` so `scripts/url_safety.py` SSRF checks remain enforced:
 
-### 1. Brand New Sites: Instant Google Indexation & Organic Ranking
-Empirical Google Search Console trajectory for brand new domains launched with SEO Skills structured EAV entity modeling and Schema.org graphs:
+| Provider | Export Command | Streamable HTTP / MCP | Guide |
+| :--- | :--- | :--- | :--- |
+| **Anthropic Claude** | `python scripts/provider_tools.py --provider claude` | `.mcp.json` stdio or `--http` | [docs/CLAUDE.md](./docs/CLAUDE.md) |
+| **OpenAI / Codex / ChatGPT** | `python scripts/provider_tools.py --provider openai --strict` | `.codex-plugin` or `--http` | [docs/OPENAI.md](./docs/OPENAI.md) |
+| **xAI Grok** | `python scripts/grok_tools.py --api responses` | `--http` Remote MCP | [docs/GROK.md](./docs/GROK.md) |
 
-![Brand New Sites Google Performance](assets/screenshots/ai-seo-skills-for-new-sites-on-google.png)
-*Figure 1 (illustrative): Google Search Console performance UI. Property, date range, and filters are whatever appears in the screenshot — not a live export from this repository.*
+```bash
+# Start local Streamable HTTP MCP server (loopback-only by default, Host/Origin protected)
+python scripts/mcp_server.py --http --host 127.0.0.1 --port 8765
 
-![Brand New Sites Organic Growth](assets/screenshots/seo-skills-for-brand-new-sites-ranking-on-google-with-ai-claude-seo.png)
-*Figure 2 (illustrative): GSC query/page table for an example property. Treat as a UI example, not packaged ranking proof.*
+# Verify live Streamable HTTP server against xAI & cross-provider MCP rules (0 errors, 0 warnings, 0 info)
+npx @onlineopti/mcp-gate --http http://127.0.0.1:8765/mcp --provider xai
+```
 
----
-
-### 2. Multi-Engine Indexation: Bing & IndexNow Batch Discovery
-Accelerated crawl discovery and top-tier rankings on Bing Search via unified Bing Webmaster and IndexNow automation:
-
-![Bing Webmaster Growth](assets/screenshots/ai-seo-skills-for-new-sites-on-bing.png)
-*Figure 3 (illustrative): Bing Webmaster Tools UI for an example site and date range.*
-
----
-
-### 3. Established Domain Recovery: Algorithmic Turnaround
-Resolving technical debt, deprecated schemas, and thin content to recover decaying legacy properties:
-
-![Recovering Old Projects](assets/screenshots/recovering-old-projects.png)
-*Figure 4 (illustrative): Search performance chart for a recovering property. Filters and dates are those shown in the image.*
+See [docs/MCP-INTEGRATION.md](./docs/MCP-INTEGRATION.md) for stdio, Streamable HTTP, and reverse-proxy deployment notes.
 
 ---
 
@@ -186,25 +177,21 @@ This repo owns a small set of Python HTTP clients. Other vendors are **official 
 
 ---
 
-## Multi-Provider Tool Export & Streamable HTTP MCP (Claude, OpenAI / Codex, Grok)
+## 📈 Illustrative Performance Examples
 
-`scripts/mcp_server.py` implements **MCP `2025-11-25`** with explicit tool annotations (`readOnlyHint`, `destructiveHint: false`, `openWorldHint`) over both **stdio** and zero-dependency **Streamable HTTP (`--http`)**. `scripts/provider_tools.py` exports the same five deterministic tools (`seo_audit`, `seo_schema`, `seo_drift`, `seo_gsc`, `seo_ga4`) into native schemas for **Anthropic Claude**, **OpenAI / ChatGPT / Codex**, and **xAI Grok**, dispatching calls back through `scripts/mcp_server.py` so `scripts/url_safety.py` SSRF checks remain enforced:
+Example Google Search Console and Bing Webmaster UI screenshots illustrating brand-new domain indexation, multi-engine Bing/IndexNow discovery, and established-site recovery workflows:
 
-| Provider | Export Command | Streamable HTTP / MCP | Guide |
-| :--- | :--- | :--- | :--- |
-| **Anthropic Claude** | `python scripts/provider_tools.py --provider claude` | `.mcp.json` stdio or `--http` | [docs/CLAUDE.md](./docs/CLAUDE.md) |
-| **OpenAI / Codex / ChatGPT** | `python scripts/provider_tools.py --provider openai --strict` | `.codex-plugin` or `--http` | [docs/OPENAI.md](./docs/OPENAI.md) |
-| **xAI Grok** | `python scripts/grok_tools.py --api responses` | `--http` Remote MCP | [docs/GROK.md](./docs/GROK.md) |
+![Brand New Sites Google Performance](assets/screenshots/ai-seo-skills-for-new-sites-on-google.png)
+*Figure 1 (illustrative): Google Search Console performance UI. Property, date range, and filters are whatever appears in the screenshot — not a live export from this repository.*
 
-```bash
-# Start local Streamable HTTP MCP server (loopback-only by default, Host/Origin protected)
-python scripts/mcp_server.py --http --host 127.0.0.1 --port 8765
+![Brand New Sites Organic Growth](assets/screenshots/seo-skills-for-brand-new-sites-ranking-on-google-with-ai-claude-seo.png)
+*Figure 2 (illustrative): GSC query/page table for an example property. Treat as a UI example, not packaged ranking proof.*
 
-# Verify live Streamable HTTP server against xAI & cross-provider MCP rules (0 errors, 0 warnings, 0 info)
-npx @onlineopti/mcp-gate --http http://127.0.0.1:8765/mcp --provider xai
-```
+![Bing Webmaster Growth](assets/screenshots/ai-seo-skills-for-new-sites-on-bing.png)
+*Figure 3 (illustrative): Bing Webmaster Tools UI for an example site and date range.*
 
-See [docs/MCP-INTEGRATION.md](./docs/MCP-INTEGRATION.md) for stdio, Streamable HTTP, and reverse-proxy deployment notes.
+![Recovering Old Projects](assets/screenshots/recovering-old-projects.png)
+*Figure 4 (illustrative): Search performance chart for a recovering property. Filters and dates are those shown in the image.*
 
 ---
 
