@@ -8,7 +8,7 @@
   },
   "license": "MIT",
   "homepage": "https://seoskillsai.com",
-  "repository": "https://github.com/seoskillsai/seo-skills-ai",
+  "repository": "https://github.com/onlineopti/seo-skills-ai",
   "keywords": ["seo", "mcp", "agent-skills", "audit", "codex"],
   "skills": "./skills/",
   "hooks": "./hooks/",

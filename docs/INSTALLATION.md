@@ -11,7 +11,7 @@ This copies `skills/`, `scripts/`, `AGENTS.md`, and harness manifests from the p
 ## Option B — git clone
 
 ```bash
-git clone https://github.com/seoskillsai/seo-skills-ai.git
+git clone https://github.com/onlineopti/seo-skills-ai.git
 cd seo-skills-ai
 npx @seoskillsai/cli add cursor
 ```
@@ -58,7 +58,7 @@ Set `ga4_property_id` in the same JSON for GA4 organic sessions. Without credent
 ## Claude Code CLI
 
 ```text
-/plugin marketplace add seoskillsai/seo-skills-ai
+/plugin marketplace add onlineopti/seo-skills-ai
 /plugin install seo-skills@seoskillsai-seo-skills
 /seo setup
 /seo doctor

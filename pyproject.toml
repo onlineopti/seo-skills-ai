@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "SEO Skills AI" }]
-urls = { Homepage = "https://seoskillsai.com", Repository = "https://github.com/seoskillsai/seo-skills-ai" }
+urls = { Homepage = "https://seoskillsai.com", Repository = "https://github.com/onlineopti/seo-skills-ai" }
 
 [project.optional-dependencies]
 browser = ["playwright>=1.40.0"]

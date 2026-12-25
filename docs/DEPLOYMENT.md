@@ -1,22 +1,22 @@
 # Deployment map — SEO Skills AI
 
-Public, no-secret inventory of where this project lives and what v1.2.1 shipped.
+Public, no-secret inventory of where this project lives and what v1.3.0 ships.
 
 ## Canonical locations
 
 | What | Where |
 | --- | --- |
-| GitHub repository | https://github.com/seoskillsai/seo-skills-ai |
+| GitHub repository | https://github.com/onlineopti/seo-skills-ai |
 | Website | https://seoskillsai.com |
-| npm CLI | `@seoskillsai/cli` |
+| npm CLI | `@seoskillsai/cli` (currently `1.2.1` on npm) |
 | Default branch | `main` |
-| Current release line | **1.2.1** |
-| Local Cursor / git workspace | `<local-repo-clone>` |
+| Current release line | **1.3.0** |
 | Claude plugin manifest | `.claude-plugin/plugin.json` |
 | Codex plugin manifest | `.codex-plugin/plugin.json` |
 | Claude marketplace | `.claude-plugin/marketplace.json` |
 | Codex marketplace | `.agents/plugins/marketplace.json` |
-| MCP stdio + Cisco scan root | `.mcp.json` + `scripts/mcp_server.py` |
+| MCP stdio + scanner root | `.mcp.json` + `scripts/mcp_server.py` |
+| Grok / xAI tool export & dispatcher | `scripts/grok_tools.py` + `docs/GROK.md` |
 | Network-target policy | `scripts/url_safety.py` |
 | Filesystem / repo scope | `scripts/path_safety.py` |
 | Host-agent hooks | `hooks/hooks.json` |
@@ -28,45 +28,29 @@ Public, no-secret inventory of where this project lives and what v1.2.1 shipped.
 | Workflow | File | Purpose |
 | --- | --- | --- |
 | Multi-agent CI | `.github/workflows/ci.yml` | Portability, doctor, unittest, pytest, live example.com smoke |
-| HOL plugin-scanner | `.github/workflows/plugin-scan.yml` | Catalog gate: score ≥ 80, `fail_on_severity: high` |
+| HOL plugin-scanner | `.github/workflows/plugin-scan.yml` | Catalog gate: score >= 80, `fail_on_severity: high` |
 | Dependabot | `.github/dependabot.yml` | Weekly GitHub Actions, pip, npm |
 
-Scanner listing target: [awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) (Cross-AI tools). Submit a PR **only after** `plugin-scan.yml` is green.
+Scanner listing target: [awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) (Cross-AI tools). Keep `plugin-scan.yml` green on every release.
 
 ## Credentials (never commit)
 
-Real tokens live only in gitignored files:
+Optional vendor keys live only in gitignored files under `~/.config/seoskillsai/` with `0o600` permissions:
 
 | File | Role |
 | --- | --- |
-| `config/credentials.json` | Workspace GitHub PAT (gitignored). Rotate if it ever appeared in chat. |
 | `config/credentials.example.json` | Shape only; no token field |
-| `~/.config/seoskillsai/credentials.json` | Same map on the user machine |
-| `~/.config/seoskillsai/gsc_ga4.json` | GSC/GA4 installed-app file (mode 0o600) |
-| `config/deployment-local.json` | Local ops log (gitignored) |
+| `~/.config/seoskillsai/gsc_ga4.json` | GSC/GA4 installed-app file (mode `0o600`) |
 
-Copy the example, then paste a PAT locally:
+Copy the example only if you need local config files; never commit real credentials or API keys. For Grok/xAI API usage, set `XAI_API_KEY` in your shell environment.
 
-```powershell
-Copy-Item config\credentials.example.json config\credentials.json
-```
+## What v1.3.0 changed (2026-12-25)
 
-Optional vendor keys (Moz, Bing, DataForSEO, Firecrawl, Google OAuth) belong under `~/.config/seoskillsai/` with `0o600` permissions — not in git. Do **not** import the private Websites analytics identity DB into this public plugin.
-
-## What v1.2.0 changed (2026-08-20)
-
-1. HOL scanner metadata (Codex plugin/marketplace, skills frontmatter, lockfiles, `.mcp.json`, `.codexignore`).
-2. Honest GSC/GA4 (`UNAVAILABLE` without OAuth) plus real Search Analytics / GA4 Data API when creds exist.
-3. First-party DataForSEO / Firecrawl / Bing HTTP; third-party MCP labeled as not ours.
-4. `@seoskillsai/cli` copies package contents; OpenAPI marked not-shipped.
-5. PreToolUse url/path hooks, Playwright abort helper, DNS revalidation after connect.
-
-## Push from this machine
-
-From the workspace root, with `config/credentials.json` present, use `Authorization: Basic` of `x-access-token:PAT` (not a PAT in `.git/config`). Do not commit `config/credentials.json`.
+1. Transferred repository to `onlineopti/seo-skills-ai` (old `seoskillsai/seo-skills-ai` URLs redirect) and updated repository links across manifests, docs, and package metadata.
+2. Added `scripts/grok_tools.py` (Grok/xAI Responses & Chat Completions function-calling exporter + safe dispatcher routed through `scripts/mcp_server.py` and `scripts/path_safety.py`), CLI `grok-tools` command, `docs/GROK.md`, and unit tests.
+3. Scrubbed a local path reference from `docs/DEPLOYMENT.md` and refreshed CI GitHub Actions pins.
 
 ## After a push
 
-1. Confirm Actions: https://github.com/seoskillsai/seo-skills-ai/actions
-2. If `plugin-scan.yml` is green (score ≥ 80, 0 high/critical), open the awesome-ai-plugins listing PR.
-3. If a new MCP/browser **High** appears, use the Reddit maintainer offer — not for leftover mediums.
+1. Confirm Actions: https://github.com/onlineopti/seo-skills-ai/actions
+2. Verify both `SEO Skills AI — Multi-Agent CI Suite` and `Plugin Security Scan` (`min_score: 80`, 0 high/critical) pass before tagging a release.

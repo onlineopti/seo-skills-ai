@@ -43,7 +43,7 @@
   "homepage": "https://seoskillsai.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/seoskillsai/seo-skills-ai.git"
+    "url": "git+https://github.com/onlineopti/seo-skills-ai.git"
   },
   "publishConfig": {
     "access": "public"

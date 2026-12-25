@@ -7,8 +7,8 @@
 ![SEO Skills AI Universal Multi-Agent Standard](assets/banner.png)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![CI](https://github.com/seoskillsai/seo-skills-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/seoskillsai/seo-skills-ai/actions/workflows/ci.yml)
-[![Plugin Scanner](https://github.com/seoskillsai/seo-skills-ai/actions/workflows/plugin-scan.yml/badge.svg)](https://github.com/seoskillsai/seo-skills-ai/actions/workflows/plugin-scan.yml)
+[![CI](https://github.com/onlineopti/seo-skills-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/onlineopti/seo-skills-ai/actions/workflows/ci.yml)
+[![Plugin Scanner](https://github.com/onlineopti/seo-skills-ai/actions/workflows/plugin-scan.yml/badge.svg)](https://github.com/onlineopti/seo-skills-ai/actions/workflows/plugin-scan.yml)
 [![Universal Agents](https://img.shields.io/badge/Agents-Claude%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20ChatGPT%20%7C%20Windsurf%20%7C%20Copilot-blue)](AGENTS.md)
 [![Open Spec](https://img.shields.io/badge/Spec-Agent%20Skills%20Standard-purple)](skills/)
 [![Documentation](https://img.shields.io/badge/Portal-seoskillsai.com-cyan)](https://seoskillsai.com)
@@ -55,7 +55,7 @@ Resolving technical debt, deprecated schemas, and thin content to recover decayi
 Clone the repository and open it as the agent workspace.
 
 ```bash
-git clone https://github.com/seoskillsai/seo-skills-ai.git
+git clone https://github.com/onlineopti/seo-skills-ai.git
 cd seo-skills-ai
 npx @seoskillsai/cli add cursor
 ```
@@ -83,7 +83,7 @@ Then point Claude Code, Cursor, Antigravity, Windsurf, Codex, or Cline at this f
 ### Claude Code CLI
 
 ```text
-/plugin marketplace add seoskillsai/seo-skills-ai
+/plugin marketplace add onlineopti/seo-skills-ai
 /plugin install seo-skills@seoskillsai-seo-skills
 /seo setup
 /seo doctor
@@ -236,5 +236,5 @@ Explore our comprehensive reference library directly inside the repository:
 SEO Skills AI is released under the **MIT License** — free forever for personal, consultant, agency, and enterprise commercial use.
 
 - **Web Portal & Documentation:** [seoskillsai.com](https://seoskillsai.com)
-- **GitHub Repository:** [github.com/seoskillsai/seo-skills-ai](https://github.com/seoskillsai/seo-skills-ai)
-- **Community Issues:** [GitHub Issues](https://github.com/seoskillsai/seo-skills-ai/issues)
+- **GitHub Repository:** [github.com/onlineopti/seo-skills-ai](https://github.com/onlineopti/seo-skills-ai)
+- **Community Issues:** [GitHub Issues](https://github.com/onlineopti/seo-skills-ai/issues)

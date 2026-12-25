@@ -25,7 +25,7 @@ def json_request(
     validate_url(url, role="navigation")
     hdrs = {
         "Accept": "application/json",
-        "User-Agent": "seoskillsai/1.2.0 (+https://github.com/seoskillsai/seo-skills-ai)",
+        "User-Agent": "seoskillsai/1.2.0 (+https://github.com/onlineopti/seo-skills-ai)",
     }
     if headers:
         hdrs.update(headers)
@@ -82,7 +82,7 @@ def form_request(url: str, fields: dict[str, str], *, timeout: int = 30) -> dict
         headers={
             "Content-Type": "application/x-www-form-urlencoded",
             "Accept": "application/json",
-            "User-Agent": "seoskillsai/1.2.0 (+https://github.com/seoskillsai/seo-skills-ai)",
+            "User-Agent": "seoskillsai/1.2.0 (+https://github.com/onlineopti/seo-skills-ai)",
         },
         method="POST",
     )
