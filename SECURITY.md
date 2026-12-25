@@ -4,9 +4,10 @@
 
 | Version | Supported |
 | ------- | --------- |
+| 1.4.x   | Yes       |
+| 1.3.x   | Yes       |
 | 1.2.x   | Yes       |
-| 1.1.x   | Yes       |
-| < 1.1   | No        |
+| < 1.2   | No        |
 
 ## Security Boundaries
 
@@ -25,6 +26,8 @@ Every user-supplied URL is checked **before** HTTP fetch, MCP `seo_audit` / `seo
 - Host-agent PreToolUse hooks (`hooks/hooks.json`) re-check fetch URLs and write paths from stdin JSON (no `{file}` shell interpolation)
 
 Shipped MCP config does **not** auto-approve tools. Host agents must prompt before `seo_audit` / `seo_drift`.
+
+When running Streamable HTTP mode (`python scripts/mcp_server.py --http`), the server binds strictly to loopback (`127.0.0.1` / `localhost` / `::1`) unless `--allow-non-loopback` is explicitly passed, rejects non-loopback `Host` headers (DNS-rebinding defense) and non-loopback `Origin` headers (override via `SEOSKILLS_MCP_ALLOWED_ORIGINS`), and rejects bodies larger than 1 MiB (`413`). For remote MCP access (Claude, OpenAI, or Grok), always terminate TLS and authentication at a reverse proxy or tunnel in front of loopback.
 
 ### 2. Filesystem / repo scope (`scripts/path_safety.py`)
 

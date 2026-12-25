@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.4.0] - 2026-12-25
+
+### Added
+- **Streamable HTTP MCP Transport (`scripts/mcp_server.py --http`):** Zero-dependency stdlib Streamable HTTP MCP server (`POST /mcp`, `DELETE /mcp`, `GET /healthz`, `Mcp-Session-Id`, `202 Accepted` notifications) for Claude, OpenAI Responses Remote MCP, and Grok Remote MCP. Binds strictly to loopback by default with `Host`/`Origin` DNS-rebinding checks and a 1 MiB body limit.
+- **MCP `2025-11-25` Protocol Negotiation & Tool Annotations:** Negotiates protocol versions (`2025-11-25` down to `2024-11-05`) and annotates all five MCP tools with `readOnlyHint`, `destructiveHint: false`, `idempotentHint`, and `openWorldHint`. Passes `@onlineopti/mcp-gate --http ... --provider xai` with 0 errors, 0 warnings, and 0 info diagnostics.
+- **Unified Multi-Provider Tool Exporter & Safe Dispatcher (`scripts/provider_tools.py`):** Exports deterministic tool schemas for **Anthropic Claude** (`input_schema`), **OpenAI / Codex / ChatGPT** (`responses` and `chat`, including `--strict` Structured Outputs schema conversion with `additionalProperties: false` and nullable optional parameters), and **xAI Grok** (with `scripts/grok_tools.py` kept 100% backwards-compatible). Includes `format_tool_result()` for Claude `tool_result`, OpenAI/xAI `function_call_output`, and Chat `tool` messages.
+- **CLI & Provider Documentation:** Wired `mcp` and `export-tools` in `packages/cli/index.mjs`, added `docs/CLAUDE.md` and `docs/OPENAI.md`, expanded `docs/GROK.md` and `docs/MCP-INTEGRATION.md`, added `.github/PULL_REQUEST_TEMPLATE.md`, and added `tests/test_provider_tools.py` and `tests/test_mcp_http.py`.
+
+### Fixed
+- **CI Matrix Reliability (`.github/workflows/ci.yml`):** Kept full Python 3.10–3.13 coverage on Ubuntu plus Windows and macOS 3.12 jobs with `fail-fast: false`, preventing GitHub Actions macOS arm64 runner capacity timeouts when 4 macOS jobs queued simultaneously, and added provider export + Node CLI smoke checks.
+- **Manifest & Metadata Hygiene:** Synced `.claude-plugin/marketplace.json` (`owner: onlineopti`, `1.4.0`), `SECURITY.md`, `AGENTS.md`, `config/credentials.example.json`, and `docs/GROK.md` (`https://api.x.ai/v1`).
+
+---
+
 ## [1.3.0] - 2026-12-25
 
 ### Added

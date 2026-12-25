@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![CI](https://github.com/onlineopti/seo-skills-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/onlineopti/seo-skills-ai/actions/workflows/ci.yml)
 [![Plugin Scanner](https://github.com/onlineopti/seo-skills-ai/actions/workflows/plugin-scan.yml/badge.svg)](https://github.com/onlineopti/seo-skills-ai/actions/workflows/plugin-scan.yml)
-[![Universal Agents](https://img.shields.io/badge/Agents-Claude%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20ChatGPT%20%7C%20Windsurf%20%7C%20Copilot-blue)](AGENTS.md)
+[![Universal Agents](https://img.shields.io/badge/Agents-Claude%20%7C%20OpenAI%20Codex%20%7C%20Grok%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20Cline-blue)](AGENTS.md)
 [![Open Spec](https://img.shields.io/badge/Spec-Agent%20Skills%20Standard-purple)](skills/)
 [![Documentation](https://img.shields.io/badge/Portal-seoskillsai.com-cyan)](https://seoskillsai.com)
 
@@ -186,22 +186,25 @@ This repo owns a small set of Python HTTP clients. Other vendors are **official 
 
 ---
 
-## Using with Grok (xAI)
+## Multi-Provider Tool Export & Streamable HTTP MCP (Claude, OpenAI / Codex, Grok)
 
-Export the 5 local MCP tools (`seo_audit`, `seo_schema`, `seo_drift`, `seo_gsc`, `seo_ga4`) as Grok/xAI function-calling JSON and dispatch returned calls safely through `scripts/mcp_server.py` (inheriting SSRF protection and honest `UNAVAILABLE` Google responses):
+`scripts/mcp_server.py` implements **MCP `2025-11-25`** with explicit tool annotations (`readOnlyHint`, `destructiveHint: false`, `openWorldHint`) over both **stdio** and zero-dependency **Streamable HTTP (`--http`)**. `scripts/provider_tools.py` exports the same five deterministic tools (`seo_audit`, `seo_schema`, `seo_drift`, `seo_gsc`, `seo_ga4`) into native schemas for **Anthropic Claude**, **OpenAI / ChatGPT / Codex**, and **xAI Grok**, dispatching calls back through `scripts/mcp_server.py` so `scripts/url_safety.py` SSRF checks remain enforced:
+
+| Provider | Export Command | Streamable HTTP / MCP | Guide |
+| :--- | :--- | :--- | :--- |
+| **Anthropic Claude** | `python scripts/provider_tools.py --provider claude` | `.mcp.json` stdio or `--http` | [docs/CLAUDE.md](./docs/CLAUDE.md) |
+| **OpenAI / Codex / ChatGPT** | `python scripts/provider_tools.py --provider openai --strict` | `.codex-plugin` or `--http` | [docs/OPENAI.md](./docs/OPENAI.md) |
+| **xAI Grok** | `python scripts/grok_tools.py --api responses` | `--http` Remote MCP | [docs/GROK.md](./docs/GROK.md) |
 
 ```bash
-python scripts/grok_tools.py --api responses --out grok-tools.json
-python scripts/grok_tools.py --api chat --tools seo_audit,seo_schema
+# Start local Streamable HTTP MCP server (loopback-only by default, Host/Origin protected)
+python scripts/mcp_server.py --http --host 127.0.0.1 --port 8765
+
+# Verify live Streamable HTTP server against xAI & cross-provider MCP rules (0 errors, 0 warnings, 0 info)
+npx @onlineopti/mcp-gate --http http://127.0.0.1:8765/mcp --provider xai
 ```
 
-Audit the stdio MCP server against xAI's documented schema rules with [`@onlineopti/mcp-gate`](https://github.com/onlineopti/mcp-gate):
-
-```bash
-npx @onlineopti/mcp-gate --stdio "python scripts/mcp_server.py" --provider xai
-```
-
-See [docs/GROK.md](./docs/GROK.md) for the full Python example (`XAI_API_KEY` from environment).
+See [docs/MCP-INTEGRATION.md](./docs/MCP-INTEGRATION.md) for stdio, Streamable HTTP, and reverse-proxy deployment notes.
 
 ---
 
@@ -227,7 +230,7 @@ SEO Skills is founded upon the **Topical Authority & Semantic SEO Standard**, pr
 - **No product telemetry:** Audits and SQLite baselines stay on your machine. SEO Skills AI does not send analytics to seoskillsai.com.
 - **Network-target policy:** User-supplied URLs go through `scripts/url_safety.py` (scheme, DNS fail-closed, private/metadata IP block, **redirect re-check**). Optional allowlist: `SEOSKILLS_ALLOWED_HOSTS`. Headless Chromium uses the same policy for navigation and blocks private-IP subresources.
 - **Repo scope:** Generated files stay under `SEOSKILLS_OUT_DIR` (default: cwd). Remediation patches are review-only.
-- **MCP:** Shipped Cline config does not `autoApprove` fetch tools.
+- **MCP:** Shipped Cline config does not `autoApprove` fetch tools. Streamable HTTP (`--http`) binds to loopback by default, enforces `Host`/`Origin` DNS-rebinding checks, and caps request bodies at 1 MiB.
 - **Host-agent hooks:** `hooks/hooks.json` PreToolUse runs `hook_validate_fetch.py` / `hook_validate_write.py` on stdin JSON (no `{file}` shell interpolation).
 - **Playwright:** navigation and private-IP subresources are aborted. Set `SEOSKILLS_STRICT_BROWSER=1` to apply `SEOSKILLS_ALLOWED_HOSTS` to subresources too.
 - **Optional vendor APIs:** PageSpeed, CrUX, RDAP, IndexNow, DataForSEO, Firecrawl, Bing Webmaster, and third-party MCP send the URL you asked to audit to those vendors when you run those commands.

@@ -22,10 +22,10 @@ python scripts/portability_check.py
 | **Google Antigravity & Gemini CLI** | Point workspace at repository root. Antigravity reads `AGENTS.md` automatically and auto-discovers all skills in `skills/`. |
 | **Cursor IDE** | Reads `.cursorrules` from root. Skills are auto-discovered from `skills/` or symlinked to `.cursor/rules/`. |
 | **Windsurf Cascade** | Reads `.windsurfrules` from root. Cascade flows execute multi-file refactoring and sitemap generation. |
-| **Anthropic Claude Code** | Auto-discovered via `.claude-plugin/plugin.json` or invoked via `/seo [command]`. |
-| **OpenAI ChatGPT / Codex CLI** | Reads `AGENTS.md` at root. Custom Actions utilize `config/openapi-schema.json`. |
+| **Anthropic Claude Code** | Auto-discovered via `.claude-plugin/plugin.json`, `CLAUDE.md`, `hooks/hooks.json`, or `scripts/provider_tools.py --provider claude` (`docs/CLAUDE.md`). |
+| **OpenAI ChatGPT / Codex CLI** | Reads `AGENTS.md` and `.codex-plugin/plugin.json`; supports `--http` Streamable HTTP MCP and strict Responses API export via `scripts/provider_tools.py --provider openai --strict` (`docs/OPENAI.md`). |
 | **Cline & Roo Code (VS Code)** | Loads `AGENTS.md` from root. MCP tools are configured in `config/cline_mcp_settings.json`. |
-| **xAI Grok / Grok Build** | Export function-calling schemas via `python scripts/grok_tools.py` (`docs/GROK.md`) and dispatch calls via `dispatch_grok_tool_call()`. |
+| **xAI Grok / Grok Build** | Run Streamable HTTP MCP (`python scripts/mcp_server.py --http`) or export function-calling schemas via `python scripts/grok_tools.py` (`docs/GROK.md`). |
 | **Aider CLI** | Reads `AGENTS.md` from root. Review generated SEO diffs before applying; do not auto-commit patches. |
 | **DeepSeek R1 / Local Ollama** | Contextually ingest `skills/{skill}/SKILL.md` for zero-token-cost local execution. |
 

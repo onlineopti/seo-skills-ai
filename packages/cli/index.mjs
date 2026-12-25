@@ -9,7 +9,7 @@ const action = args[0];
 const target = args[1];
 const here = path.dirname(fileURLToPath(import.meta.url));
 const pkgRoot = path.resolve(here, '..', '..');
-const VERSION = '1.3.0';
+const VERSION = '1.4.0';
 
 function exists(p) {
   try {
@@ -58,6 +58,8 @@ Commands:
   setup                           python scripts/setup_runtime.py
   audit <url>                     python scripts/full_audit.py <url>
   fix <url>                       python scripts/remediation_engine.py <url> (review-only)
+  mcp [--http --port 8765]        python scripts/mcp_server.py (stdio or Streamable HTTP)
+  export-tools [args...]          python scripts/provider_tools.py (claude | openai | xai)
   grok-tools [args...]            python scripts/grok_tools.py (xAI function-tool export)
 `);
   process.exit(0);
@@ -105,6 +107,10 @@ if (action === 'doctor') {
     process.exit(1);
   }
   runPython('remediation_engine.py', [target]);
+} else if (action === 'mcp') {
+  runPython('mcp_server.py', args.slice(1));
+} else if (action === 'export-tools') {
+  runPython('provider_tools.py', args.slice(1));
 } else if (action === 'grok-tools') {
   runPython('grok_tools.py', args.slice(1));
 } else {
