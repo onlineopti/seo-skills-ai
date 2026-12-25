@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.3.0] - 2026-12-25
+
+### Added
+- **Grok / xAI Function-Calling Export & Safe Dispatcher (`scripts/grok_tools.py`):** Pure stdlib exporter for Responses API (`--api responses`) and legacy Chat Completions (`--api chat`) shapes with optional `--tools` subsetting and `path_safety.py`-validated `--out`. `dispatch_grok_tool_call()` routes through `scripts/mcp_server.py` to preserve `url_safety.py` SSRF checks and honest `UNAVAILABLE` Google responses.
+- **CLI Integration & Docs:** Added `grok-tools` command to `packages/cli/index.mjs`, added `docs/GROK.md` (including `@onlineopti/mcp-gate --provider xai` validation), updated `README.md` and `AGENTS.md` for xAI Grok / Grok Build, and added `tests/test_grok_tools.py`.
+
+### Changed
+- Transferred repository to `onlineopti/seo-skills-ai` (old `seoskillsai/seo-skills-ai` URLs redirect) and updated repository URLs across manifests, docs, and package metadata.
+- Refreshed pinned GitHub Actions (`actions/checkout` v7.0.1, `actions/setup-python` v7.1.0, `hashgraph-online/ai-plugin-scanner-action` v1.2.829).
+- Cleaned `docs/DEPLOYMENT.md` to remove a local workspace path and internal ops notes.
+
+---
+
 ## [1.2.1] - 2026-08-20
 
 ### Fixed

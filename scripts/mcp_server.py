@@ -23,7 +23,7 @@ from scripts.ga4_report import fetch_ga4_organic_report
 from scripts.url_safety import validate_url
 
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "seoskillsai", "version": "1.2.0"}
+SERVER_INFO = {"name": "seoskillsai", "version": "1.3.0"}
 
 TOOLS = [
     {

@@ -13,7 +13,7 @@
 [![Open Spec](https://img.shields.io/badge/Spec-Agent%20Skills%20Standard-purple)](skills/)
 [![Documentation](https://img.shields.io/badge/Portal-seoskillsai.com-cyan)](https://seoskillsai.com)
 
-> **SEO Skills** is the universal, open-source AI search engine optimization skill suite and audit engine for modern AI coding agents — including **Anthropic Claude Code**, **Google Antigravity IDE**, **Cursor IDE**, **Windsurf Cascade**, **GitHub Copilot**, **OpenAI ChatGPT / Codex**, **Cline & Roo Code**, **Aider CLI**, and **DeepSeek R1**.
+> **SEO Skills** is the universal, open-source AI search engine optimization skill suite and audit engine for modern AI coding agents — including **Anthropic Claude Code**, **xAI Grok / Grok Build**, **Google Antigravity IDE**, **Cursor IDE**, **Windsurf Cascade**, **GitHub Copilot**, **OpenAI ChatGPT / Codex**, **Cline & Roo Code**, **Aider CLI**, and **DeepSeek R1**.
 
 Built upon the **Holistic Semantic SEO Framework**, **Google Information Gain Patent US 11,562,019 B2**, **2026 Google Search Essentials**, and the open **Agent Skills Specification**, SEO Skills delivers **27 modular sub-skills**, **18 specialist sub-agents**, first-party Python adapters (DataForSEO, Firecrawl, Bing Webmaster, IndexNow), optional **third-party vendor MCP** (Ahrefs, SE Ranking, Profound, Banana, Unlighthouse), and a deterministic zero-telemetry Python execution engine.
 
@@ -183,6 +183,25 @@ This repo owns a small set of Python HTTP clients. Other vendors are **official 
 | GSC / GA4 | `scripts/gsc_query.py`, `scripts/ga4_report.py` | Installed-app file from `google_installed_app.py` |
 
 **Third-party MCP (not our implementation):** Ahrefs (`@ahrefs/mcp`), SE Ranking, Profound, Banana, Unlighthouse. See `extensions/*/README.md`. Example MCP snippets use `${ENV}` placeholders — never commit empty `"API_KEY": ""` as if it were a secret.
+
+---
+
+## Using with Grok (xAI)
+
+Export the 5 local MCP tools (`seo_audit`, `seo_schema`, `seo_drift`, `seo_gsc`, `seo_ga4`) as Grok/xAI function-calling JSON and dispatch returned calls safely through `scripts/mcp_server.py` (inheriting SSRF protection and honest `UNAVAILABLE` Google responses):
+
+```bash
+python scripts/grok_tools.py --api responses --out grok-tools.json
+python scripts/grok_tools.py --api chat --tools seo_audit,seo_schema
+```
+
+Audit the stdio MCP server against xAI's documented schema rules with [`@onlineopti/mcp-gate`](https://github.com/onlineopti/mcp-gate):
+
+```bash
+npx @onlineopti/mcp-gate --stdio "python scripts/mcp_server.py" --provider xai
+```
+
+See [docs/GROK.md](./docs/GROK.md) for the full Python example (`XAI_API_KEY` from environment).
 
 ---
 

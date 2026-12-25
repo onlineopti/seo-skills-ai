@@ -1,6 +1,6 @@
 {
   "name": "@seoskillsai/cli",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "CLI installer and launcher for SEO Skills AI (copies skills/scripts from the npm package).",
   "type": "module",
   "bin": {
@@ -12,7 +12,9 @@
     "ai seo agent",
     "claude seo tool",
     "cursor seo",
-    "codex seo"
+    "codex seo",
+    "grok",
+    "xai"
   ],
   "author": "SEO Skills AI",
   "license": "MIT",

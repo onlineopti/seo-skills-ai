@@ -1,6 +1,6 @@
 {
   "name": "seo-skills-ai",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Universal AI SEO skills, audit scripts, and a local MCP server for Codex, Claude Code, Cursor, and compatible agents.",
   "author": {
     "name": "SEO Skills AI",
@@ -9,7 +9,7 @@
   "license": "MIT",
   "homepage": "https://seoskillsai.com",
   "repository": "https://github.com/onlineopti/seo-skills-ai",
-  "keywords": ["seo", "mcp", "agent-skills", "audit", "codex"],
+  "keywords": ["seo", "mcp", "agent-skills", "audit", "codex", "grok", "xai"],
   "skills": "./skills/",
   "hooks": "./hooks/",
   "mcpServers": {
