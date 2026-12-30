@@ -32,6 +32,7 @@ Public, no-secret inventory of where this project lives and what v1.5.0 ships.
 | macOS Compatibility | `.github/workflows/ci-macos.yml` | Manual (`workflow_dispatch`) macOS Python 3.12 compatibility run |
 | HOL plugin-scanner | `.github/workflows/plugin-scan.yml` | Catalog gate: score >= 80, `fail_on_severity: high` |
 | Dependabot | `.github/dependabot.yml` | Weekly GitHub Actions, pip, npm |
+| Publish npm CLI | `.github/workflows/release-npm.yml` | OIDC Trusted Publishing (`v*` tags / `workflow_dispatch`) for `@seoskillsai/cli` with signed provenance |
 
 Scanner listing target: [awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) (Cross-AI tools). Keep `plugin-scan.yml` green on every release.
 
