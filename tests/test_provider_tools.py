@@ -100,6 +100,48 @@ def test_export_rejects_invalid_provider_api_and_tool():
         export_tools(provider="openai", tool_names=["missing_tool"])
 
 
+@pytest.mark.parametrize("provider", ["claude", "openai", "xai"])
+@pytest.mark.parametrize("tools", ["", "   ", ", ,"])
+def test_cli_empty_tools_selection_exports_nothing(provider, tools, capsys):
+    assert main(["--provider", provider, "--tools", tools]) == 0
+    captured = capsys.readouterr()
+    assert json.loads(captured.out) == []
+    assert captured.err == ""
+
+
+def test_cli_tools_selection_ignores_blanks_and_keeps_order(capsys):
+    assert main(["--tools", " seo_ga4 ,, seo_audit,"]) == 0
+    assert [t["name"] for t in json.loads(capsys.readouterr().out)] == ["seo_ga4", "seo_audit"]
+
+    assert main(["--tools", "seo_audit, missing_tool"]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.startswith("Error: Unknown tool name(s): missing_tool.")
+
+
+@pytest.mark.parametrize(
+    ("provider", "api", "choices"),
+    [
+        ("claude", "responses", "messages"),
+        ("claude", "chat", "messages"),
+        ("openai", "messages", "responses, chat"),
+        ("xai", "messages", "responses, chat"),
+        ("openai", "completions", "responses, chat"),
+    ],
+)
+def test_invalid_api_is_rejected_everywhere(provider, api, choices, capsys):
+    message = f"Unsupported api {api!r} for provider {provider!r}. Choose one of: {choices}."
+    with pytest.raises(ValueError, match=re.escape(message)):
+        export_tools(provider=provider, api=api)
+    with pytest.raises(ValueError, match=re.escape(message)):
+        format_tool_result(provider, "call_01", {"ok": True, "data": {}}, api=api)
+
+    assert main(["--provider", provider, "--api", api]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err == f"Error: {message}\n"
+
+
 def test_dispatch_handles_strict_null_optional_args_and_blocks_ssrf(monkeypatch, tmp_path):
     # Ensure no local credentials are read during test.
     monkeypatch.setenv("HOME", str(tmp_path))
@@ -147,6 +189,24 @@ def test_format_tool_result_for_all_three_providers():
     xai_resp = format_tool_result("xai", "call_03", sample_ok, api="responses")
     assert xai_resp["type"] == "function_call_output"
     assert xai_resp["call_id"] == "call_03"
+
+
+def test_format_tool_result_rejects_bad_input_and_defaults_to_error():
+    result = {"ok": True, "data": {"valid_json": True}}
+    for provider in ("unknown", "", None):
+        with pytest.raises(ValueError, match="Unsupported provider"):
+            format_tool_result(provider, "call_01", result)
+    for call_id in ("", "   ", None, 7):
+        with pytest.raises(ValueError, match="call_id must be a non-empty string"):
+            format_tool_result("openai", call_id, result)
+
+    # A result without "ok" counts as an error, and one without "data" stays valid JSON.
+    assert format_tool_result(" Claude ", " toolu_03 ", {}) == {
+        "type": "tool_result",
+        "tool_use_id": "toolu_03",
+        "content": "{}",
+        "is_error": True,
+    }
 
 
 def test_cli_export_and_path_safety(tmp_path, monkeypatch, capsys):
