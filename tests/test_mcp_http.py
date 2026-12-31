@@ -7,7 +7,9 @@ import pytest
 from scripts.mcp_server import (
     MAX_HTTP_BODY_BYTES,
     PROTOCOL_VERSION,
+    SERVER_INFO,
     create_http_server,
+    main,
 )
 
 
@@ -46,6 +48,13 @@ def _header_ci(headers: dict[str, str], key: str) -> str | None:
         if k.lower() == target:
             return v
     return None
+
+
+def test_version_flag_prints_version_and_exits(capsys):
+    with pytest.raises(SystemExit) as exit_info:
+        main(["--version"])
+    assert exit_info.value.code == 0
+    assert capsys.readouterr().out.split()[-1] == SERVER_INFO["version"]
 
 
 def test_refuses_non_loopback_bind_without_explicit_opt_in():

@@ -24,7 +24,7 @@ from typing import Any
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from scripts.mcp_server import TOOLS, handle_request
+from scripts.mcp_server import SERVER_INFO, TOOLS, handle_request
 from scripts.path_safety import prepare_output_file
 
 VALID_PROVIDERS = ("claude", "openai", "xai")
@@ -269,6 +269,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Export SEO Skills AI MCP tools for Claude, OpenAI/Codex, or xAI Grok."
     )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {SERVER_INFO['version']}")
     parser.add_argument(
         "--provider",
         choices=VALID_PROVIDERS,

@@ -704,6 +704,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="SEO Skills AI MCP Server (stdio by default, or Streamable HTTP with --http)."
     )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {SERVER_INFO['version']}")
     parser.add_argument(
         "--http",
         action="store_true",

@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from scripts.mcp_server import TOOLS
+from scripts.mcp_server import SERVER_INFO, TOOLS
 from scripts.provider_tools import (
     dispatch_tool_call,
     export_tools,
@@ -171,6 +171,13 @@ def test_cli_export_and_path_safety(tmp_path, monkeypatch, capsys):
     assert rc_escape == 1
     assert "Security Alert" in capsys.readouterr().err
     assert not outside.exists()
+
+
+def test_cli_version_flag_prints_version_and_exits(capsys):
+    with pytest.raises(SystemExit) as exit_info:
+        main(["--version"])
+    assert exit_info.value.code == 0
+    assert capsys.readouterr().out.split()[-1] == SERVER_INFO["version"]
 
 
 def test_cli_mjs_wires_export_tools_and_mcp():
