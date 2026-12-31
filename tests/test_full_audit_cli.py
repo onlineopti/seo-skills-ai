@@ -46,6 +46,30 @@ def test_format_audit_markdown():
     assert "Add max-image-preview:large meta robots directive." in md
 
 
+def test_format_audit_markdown_metrics_table():
+    md = format_audit_markdown(SAMPLE_RESULT)
+    assert (
+        "| GEO / AI Search | 70/100 |\n\n"
+        "## Page Metrics\n\n"
+        "| Metric | Value |\n"
+        "| :--- | :---: |\n"
+        "| HTTP Status | 200 |\n"
+        "| Word Count | 400 |\n"
+        "| Schemas Detected | 0 |\n"
+        "| Citable Passages | 0 |\n\n"
+        "## Critical Issues\n"
+    ) in md
+
+    # A failed audit has no metrics, and a missing value has no row.
+    for metrics in (None, {}, "n/a", {"title": "Example", "word_count": None}):
+        assert "## Page Metrics" not in format_audit_markdown({**SAMPLE_RESULT, "metrics": metrics})
+    without = {key: value for key, value in SAMPLE_RESULT.items() if key != "metrics"}
+    assert "## Page Metrics" not in format_audit_markdown(without)
+    partial = format_audit_markdown({**SAMPLE_RESULT, "metrics": {"status_code": 404}})
+    assert "| HTTP Status | 404 |\n\n## Critical Issues" in partial
+    assert "Word Count" not in partial
+
+
 def test_format_audit_sarif_v210():
     sarif = format_audit_sarif(SAMPLE_RESULT)
     assert sarif["version"] == "2.1.0"

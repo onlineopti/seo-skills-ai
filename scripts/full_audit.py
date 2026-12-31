@@ -157,6 +157,21 @@ def format_audit_markdown(result: dict) -> str:
             ]
         )
 
+    metrics = result.get("metrics")
+    if isinstance(metrics, dict):
+        rows = [
+            f"| {label} | {metrics[key]} |"
+            for key, label in (
+                ("status_code", "HTTP Status"),
+                ("word_count", "Word Count"),
+                ("schemas_detected", "Schemas Detected"),
+                ("citable_passages_detected", "Citable Passages"),
+            )
+            if metrics.get(key) is not None
+        ]
+        if rows:
+            lines.extend(["", "## Page Metrics", "", "| Metric | Value |", "| :--- | :---: |", *rows])
+
     critical = result.get("critical_issues") or []
     lines.extend(["", "## Critical Issues", ""])
     if critical:
